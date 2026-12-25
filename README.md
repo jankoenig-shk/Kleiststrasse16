@@ -5,7 +5,7 @@ Veröffentlicht über GitHub Pages (Branch `main`, Ordner `/`). Stand 25. Dezemb
 
 ## Aufbau
 - `index.html` Startseite mit Außenansichten zum Umschalten (`img/aussen/`, Skript `assets/wahl.js`) · `eg/`, `og/`, `dg/` Geschosse · `raeume/<raum>/` Raumseiten (mit `ladenmappe/`)
-- `rundgang/` neun Rundumbilder des Erdgeschosses · `raeume/kueche/3d/` begehbares Küchenmodell mit Materialwahl
+- `rundgang/` neun Rundumbilder des Erdgeschosses · `raeume/kueche/3d/` begehbares Küchenmodell mit Materialwahl · `raeume/kueche/wahl/` Bildebenen für den Variantenvergleich
 - `animationen/` 3D-Modell des Erdgeschosses mit gerechnetem Licht (`haus.bin`) mit 1-m-Raster, Raummaßen und Rundgang · `lv/` Leistungsverzeichnis (`positionen.csv` für Excel)
 
 Alle Pläne und das 3D-Modell beruhen auf denselben Vektordaten des Architektenplans (1 m = 28,35 pt bei 1:100).

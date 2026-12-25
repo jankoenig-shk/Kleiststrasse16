@@ -140,3 +140,23 @@ ul.plain{margin:0;padding-left:18px;display:grid;gap:4px;font-size:14px}
 .bildlink strong{font-family:var(--display);font-size:22px;font-weight:600;line-height:1.2}
 .bildlink .tag>span{font-size:15px;color:var(--ink3)}
 .split>.main.bildlink{display:block;min-height:320px}
+
+/* Bildauswahl: Grundbild mit Ebenen */
+.wahl{display:flex;flex-direction:column;gap:16px}
+.schau{position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#cfd6d6;aspect-ratio:3/2;cursor:zoom-in}
+.schau.q{aspect-ratio:4/3}
+.schau img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px 32px}
+.opt fieldset{border:0;margin:0;padding:0;min-width:0;display:flex;flex-direction:column;gap:8px}
+.opt legend{padding:0;font-size:15px;font-weight:500;margin-bottom:8px}
+.opt .kn{display:flex;flex-wrap:wrap;gap:8px}
+.opt button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 8px;font:15px var(--body);color:var(--ink);background:var(--sheet);border:1px solid var(--line);border-radius:6px;cursor:pointer}
+.opt button.o{padding-left:14px}
+.opt button i{width:28px;height:28px;border-radius:4px;border:1px solid rgba(28,32,30,.18);flex:none;background-size:cover}
+.opt button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.kombi{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.kombi button{display:flex;flex-direction:column;padding:0;text-align:left;font:15px/1.35 var(--body);color:var(--ink);background:var(--sheet);border:1px solid var(--line);border-radius:6px;overflow:hidden;cursor:pointer}
+.kombi button:hover{border-color:var(--ink2)}
+.kombi img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.kombi span{padding:10px 14px 12px}
+@media (max-width:620px){.wahl .schau{position:sticky;top:0;z-index:2}.opt{grid-template-columns:minmax(0,1fr)}.kombi{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kombi button{font-size:14px}.kombi span{padding:8px 10px 10px}}

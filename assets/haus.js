@@ -186,5 +186,9 @@ seg('h-brick',v=>{M.brick.map=brick[v].w;M.soldier.map=brick[v].s;M.brick.needsU
 /* Abdächer: Stahl anthrazit | Glas auf Stahlträgern | Holz (Lärche) */
 const CAN={stahl:{p:{color:'#3a3e41',opacity:1,map:null,metalness:.3,roughness:.45},f:{color:'#3a3e41',map:null}},glas:{p:{color:'#d4e6ec',opacity:.38,map:null,metalness:.1,roughness:.05},f:{color:'#3a3e41',map:null}},holz:{p:{color:'#ffffff',opacity:1,map:woodT,metalness:0,roughness:.8},f:{color:'#ffffff',map:woodT}}};
 seg('h-canopy',v=>{const c=CAN[v];['opacity','map','metalness','roughness'].forEach(k=>M.cplate[k]=c.p[k]);M.cplate.transparent=c.p.opacity<1;M.cplate.color.set(c.p.color);M.cfascia.color.set(c.f.color);M.cfascia.map=c.f.map;M.cplate.needsUpdate=M.cfascia.needsUpdate=true;});
-seg('h-frame',v=>{M.frame.color.set(v==='holz'?'#b0814e':'#3d4144');M.door.color.set(v==='holz'?'#b0814e':'#3d4144');});
+const FR={bronze:'#6e5844',grau:'#3d4144',holz:'#b0814e'};
+seg('h-frame',v=>{M.frame.color.set(FR[v]);M.door.color.set(FR[v]);});
 })();
+
+/* Startwerte wie auf der Startseite gewählt */
+['h-brick','h-frame'].forEach(function(i){var b=document.querySelector('#'+i+' [aria-pressed="true"]');if(b)b.click();});

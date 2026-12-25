@@ -4,7 +4,7 @@ Website zur Sanierung: Haus, Geschosse, Räume mit Bildern und Ladenmappen, Anim
 Veröffentlicht über GitHub Pages (Branch `main`, Ordner `/`). Stand 25. Dezember 2026.
 
 ## Aufbau
-- `index.html` Startseite · `eg/`, `og/`, `dg/` Geschosse · `raeume/<raum>/` Raumseiten (mit `ladenmappe/`)
+- `index.html` Startseite mit Außenansichten zum Umschalten (`img/aussen/`, Skript `assets/wahl.js`) · `eg/`, `og/`, `dg/` Geschosse · `raeume/<raum>/` Raumseiten (mit `ladenmappe/`)
 - `rundgang/` neun Rundumbilder des Erdgeschosses · `raeume/kueche/3d/` begehbares Küchenmodell mit Materialwahl
 - `animationen/` 3D-Modell des Erdgeschosses mit gerechnetem Licht (`haus.bin`) mit 1-m-Raster, Raummaßen und Rundgang · `lv/` Leistungsverzeichnis (`positionen.csv` für Excel)
 

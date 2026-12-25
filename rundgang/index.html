@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Rundgang · Kleiststraße 16</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+/* Das Bild füllt den Schirm, darüber nur Raumname, Wegmarken und die Raumleiste */
+:root{--ink:#1c201e;--paper:#f4f3ef;--display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,sans-serif;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:#cfc8bb;color:var(--ink);font:16px/1.4 var(--body);overflow:hidden;-webkit-text-size-adjust:100%}
+#v{position:fixed;inset:0;touch-action:none;cursor:grab;overflow:hidden}#v:active{cursor:grabbing}
+#v canvas{display:block;width:100%;height:100%}
+.top{position:fixed;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left));pointer-events:none}
+.tt{background:rgba(244,243,239,.94);border-radius:6px;padding:8px 14px}
+h1{margin:0;font:600 22px/1.15 var(--display)}
+#wann{font-size:14px;color:#4c534e}
+.back{pointer-events:auto;background:rgba(244,243,239,.94);border-radius:6px;padding:0 16px;min-height:44px;display:flex;align-items:center;color:var(--ink);text-decoration:none;font-size:15px}
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;overflow-x:auto;padding:12px max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));scrollbar-width:none}
+.bar::-webkit-scrollbar{display:none}
+.bar button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:rgba(244,243,239,.94);color:var(--ink);font:500 15px var(--body);cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.go{position:absolute;left:0;top:0;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;font:500 15px/1.2 var(--body);color:var(--ink);min-width:64px}
+.go i{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 2px 10px rgba(0,0,0,.35);display:grid;place-items:center}
+.go i svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.go span{background:rgba(255,255,255,.92);border-radius:4px;padding:2px 9px;white-space:nowrap}
+button:focus-visible,a:focus-visible{outline:3px solid #2f4a3c;outline-offset:2px}
+#msg{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;pointer-events:none}
+#msg span{background:rgba(244,243,239,.95);border-radius:6px;padding:12px 18px}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+</head>
+<body>
+<div id="v" role="application" aria-label="Rundumbild, ziehen zum Umsehen"></div>
+<div class="top"><div class="tt"><h1 id="name">Rundgang</h1><div id="wann"></div></div><a class="back" id="back" href="../eg/index.html">Zur Raumseite</a></div>
+<nav class="bar" id="bar" aria-label="Räume"></nav>
+<div id="msg"><span id="mt">Das Bild wird geladen</span></div>
+<script type="module">
+const F=.36,$=i=>document.getElementById(i),fail=t=>{$('msg').hidden=false;$('mt').textContent=t;};
+/* p Standpunkt, t Bildmitte (Hauskoordinaten in m), s Seite, z Wege */
+const R={"eingang":{"n":"Eingang","w":"Juni, 13:30 Uhr","p":[-2.45,1.55,1.75],"t":[1,1.55,1.75],"z":["wc","kochen","wohnen"],"f":0,"s":"../raeume/flur/index.html","v":"e627e4e9"},"wc":{"n":"Gäste-WC","w":"Juni, 13 Uhr","p":[-2.72,1.45,0.5],"t":[-3.6,1.45,0.48],"z":["eingang"],"f":0,"s":"../raeume/gaeste-wc/index.html","v":"23e408b7"},"kochen":{"n":"Kochen","w":"Juni, 16 Uhr","p":[1.05,1.55,2.0],"t":[3.7,1.55,2.3],"z":["essen","eingang"],"f":0,"s":"../raeume/kueche/index.html","v":"f8aed322"},"essen":{"n":"Essplatz","w":"Juni, 16 Uhr","p":[0.75,1.55,4.75],"t":[2.6,1.55,6.6],"z":["kochen","podest"],"f":0,"s":"../raeume/kueche/index.html","v":"7677d82e"},"podest":{"n":"Podest","w":"Juni, 13:30 Uhr","p":[-1.15,1.91,4.35],"t":[2,1.91,4.3],"z":["essen","wohnen"],"f":1,"s":"../raeume/flur/index.html","v":"ffb7d067"},"wohnen":{"n":"Wohnzimmer","w":"Juni, 10 Uhr","p":[-2.55,1.86,4.6],"t":[-7,1.86,5.1],"z":["spiel","flur","eingang","podest"],"f":1,"s":"../raeume/wohnzimmer/index.html","v":"65644219"},"spiel":{"n":"Spielzimmer","w":"Juni, 9:30 Uhr","p":[-4.95,1.86,8.55],"t":[-7.5,1.86,10.2],"z":["wohnen","flur"],"f":1,"s":"../raeume/spielzimmer/index.html","v":"d3e711c4"},"flur":{"n":"Treppenflur","w":"Juni, 15 Uhr","p":[-2.35,1.91,8.35],"t":[-1.8,1.91,7.2],"z":["spiel","wohnen","hwr"],"f":1,"s":"../raeume/flur/index.html","v":"a7c7bbf3"},"hwr":{"n":"HWR","w":"Juni, 16:30 Uhr","p":[-2.25,1.86,10.65],"t":[-0.4,1.86,10.2],"z":["flur"],"f":1,"s":"../raeume/hwr/index.html","v":"5706ad1f"}};
+let T;try{T=await import('three');}catch(e){fail('Der Rundgang konnte nicht geladen werden. Bitte die Internetverbindung prüfen und die Seite neu öffnen.');throw e;}
+let gl;try{gl=new T.WebGLRenderer({antialias:true});}catch(e){fail('Dieses Gerät kann die Rundumbilder nicht darstellen. Die Raumbilder stehen auf den Raumseiten.');throw e;}
+const v=$('v');gl.setPixelRatio(Math.min(devicePixelRatio||1,2));v.append(gl.domElement);
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(70,1,.1,20);
+const U={a:{value:null},b:{value:null},fa:{value:new T.Vector2(1,0)},fb:{value:new T.Vector2(1,0)},k:{value:0}};
+sc.add(new T.Mesh(new T.SphereGeometry(10,64,32),new T.ShaderMaterial({side:T.BackSide,uniforms:U,vertexShader:'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:'varying vec3 d;uniform sampler2D a,b;uniform vec2 fa,fb;uniform float k;vec3 s(sampler2D t,vec2 f,vec3 n){float x=n.x*f.x+n.z*f.y,y=-n.x*f.y+n.z*f.x;return texture2D(t,vec2(.5+atan(y,x)/6.2831853,.5+asin(clamp(n.y,-1.,1.))/3.14159265)).rgb;}void main(){vec3 n=normalize(d);vec3 c=s(a,fa,n);if(k>0.)c=mix(c,s(b,fb,n),k);gl_FragColor=vec4(c,1.);}'})));
+const ld=new T.TextureLoader(),cache={};
+const tex=u=>cache[u]??=ld.loadAsync(u).then(t=>{t.generateMipmaps=false;t.minFilter=t.magFilter=T.LinearFilter;t.wrapS=T.RepeatWrapping;t.colorSpace=T.NoColorSpace;return t;}).catch(e=>{delete cache[u];throw e;});
+let cur=null,yaw=0,pit=-.04,fov=72,dirty=true,job=0,gos=[],anim=null;
+const dir=r=>{const x=r.t[0]-r.p[0],z=r.t[2]-r.p[2],l=Math.hypot(x,z);return[x/l,z/l];};
+const ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches;
+async function geh(id,blick){if(id===cur)return;const r=R[id],n=++job,von=cur&&R[cur];
+ const w=setTimeout(()=>{$('msg').hidden=false;},350);let t;
+ try{t=await tex(`img/${id}_k.jpg?v=${r.v}`);}catch(e){clearTimeout(w);fail('Dieses Bild konnte nicht geladen werden. Bitte noch einmal antippen.');return;}
+ clearTimeout(w);if(n!==job)return;$('msg').hidden=true;
+ const f=dir(r);cur=id;gos.forEach(g=>g.el.remove());gos=[];
+ $('name').textContent=r.n;$('wann').textContent=r.w;$('back').href=r.s;for(const b of $('bar').children){const on=b.dataset.r===id;b.setAttribute('aria-pressed',on);if(on)$('bar').scrollTo({left:b.offsetLeft-innerWidth/2+b.offsetWidth/2,behavior:ruhig?'auto':'smooth'});}
+ history.replaceState(null,'','?raum='+id);
+ const fertig=()=>{U.a.value=t;U.fa.value.set(...f);U.k.value=0;dirty=true;wege(id);
+  tex(`img/${id}.jpg?v=${r.v}`).then(g=>{if(cur===id&&job===n){U.a.value=g;dirty=true;}for(const u in cache){const k=u.match(/img\/([a-z]+)(_k)?\.jpg/);if(k&&!k[2]&&k[1]!==id&&!R[id].z.includes(k[1])){cache[u].then(x=>x.dispose());delete cache[u];}}}).catch(()=>{});};
+ if(!von||!blick){yaw=Math.atan2(f[1],f[0]);pit=-.04;}
+ if(!von||ruhig){fertig();return;}
+ U.b.value=t;U.fb.value.set(...f);anim={t0:performance.now(),f0:fov,z:blick,end:fertig};dirty=true;}
+function wege(id){const r=R[id];for(const z of r.z){const q=R[z],b=document.createElement('button');b.className='go';b.innerHTML=`<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 11l7-7 7 7"/></svg></i><span>${q.n}</span>`;b.setAttribute('aria-label','Gehe zu '+q.n);
+  b.addEventListener('pointerdown',e=>e.stopPropagation());b.onclick=()=>geh(z,true);v.append(b);const d=new T.Vector3(q.p[0]-r.p[0],(q.f?F:0)+.55-r.p[1],q.p[2]-r.p[2]).normalize();if(d.y<-.42){d.y=-.42;const l=Math.hypot(d.x,d.z),k=Math.sqrt(1-.42*.42)/l;d.x*=k;d.z*=k;}gos.push({el:b,d});}dirty=true;}
+for(const id in R){const b=document.createElement('button');b.textContent=R[id].n;b.dataset.r=id;b.setAttribute('aria-pressed','false');b.onclick=()=>geh(id);$('bar').append(b);}
+const P=new Map();let vy=0,vp=0,pd=0;
+v.addEventListener('pointerdown',e=>{P.set(e.pointerId,[e.clientX,e.clientY]);v.setPointerCapture(e.pointerId);vy=vp=0;pd=0;});
+v.addEventListener('pointermove',e=>{const o=P.get(e.pointerId);if(!o)return;const k=fov*Math.PI/180/innerHeight;if(P.size===1){vy=-(e.clientX-o[0])*k;vp=(e.clientY-o[1])*k;yaw+=vy;pit+=vp;}P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===2){const[a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)fov*=pd/d;pd=d;}dirty=true;});
+for(const n of['pointerup','pointercancel'])v.addEventListener(n,e=>{P.delete(e.pointerId);pd=0;});
+v.addEventListener('wheel',e=>{e.preventDefault();fov*=Math.exp(e.deltaY*.001);dirty=true;},{passive:false});
+addEventListener('keydown',e=>{const k={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(k&&!e.target.closest('.bar')){yaw+=k[0];pit+=k[1];dirty=true;e.preventDefault();}});
+addEventListener('resize',()=>dirty=true);
+const X=new T.Vector3();let gw=0,gh=0;
+gl.setAnimationLoop(now=>{
+ if(!P.size&&(Math.abs(vy)>2e-4||Math.abs(vp)>2e-4)&&!ruhig){yaw+=vy;pit+=vp;vy*=.93;vp*=.93;dirty=true;}
+ let ff=fov;if(anim){const k=Math.min(1,(now-anim.t0)/650);U.k.value=k*k*(3-2*k);if(anim.z)ff=fov*(1-.28*Math.sin(Math.PI*Math.min(k,.5)));dirty=true;if(anim.z&&k>.5)ff=fov*(1-.28*(1-k)*2*.72);if(k===1){const e=anim.end;anim=null;e();}}
+ if(!dirty)return;dirty=false;const w=innerWidth,h=innerHeight;if(w!==gw||h!==gh){gw=w;gh=h;gl.setSize(w,h,false);}
+ pit=Math.max(-1.35,Math.min(1.35,pit));fov=Math.max(32,Math.min(w<h?88:80,fov));cam.aspect=w/h;cam.fov=ff;cam.updateProjectionMatrix();cam.lookAt(Math.cos(yaw)*Math.cos(pit),Math.sin(pit),Math.sin(yaw)*Math.cos(pit));gl.render(sc,cam);
+ cam.updateMatrixWorld();for(const g of gos){X.copy(g.d).applyMatrix4(cam.matrixWorldInverse);const vis=X.z<-.05;X.copy(g.d).multiplyScalar(5).project(cam);const x=(X.x+1)/2*w,y=(1-X.y)/2*h,on=vis&&x>-60&&x<w+60&&y<h-40;g.el.hidden=!on;if(on)g.el.style.transform=`translate(${x}px,${Math.min(y,h-150)}px) translate(-50%,-23px)`;}});
+if(innerWidth<innerHeight)fov=84;
+const q=new URLSearchParams(location.search).get('raum');geh(R[q]?q:'eingang');
+</script>
+</body>
+</html>

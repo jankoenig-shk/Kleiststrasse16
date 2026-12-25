@@ -6,7 +6,7 @@ Veröffentlicht über GitHub Pages (Branch `main`, Ordner `/`). Stand 25. Dezemb
 ## Aufbau
 - `index.html` Startseite · `eg/`, `og/`, `dg/` Geschosse · `raeume/<raum>/` Raumseiten (mit `ladenmappe/`)
 - `rundgang/` neun Rundumbilder des Erdgeschosses · `raeume/kueche/3d/` begehbares Küchenmodell mit Materialwahl
-- `animationen/` einfaches 3D-Modell (Stand November) mit 1-m-Raster, Raummaßen und Rundgang · `lv/` Leistungsverzeichnis (`positionen.csv` für Excel)
+- `animationen/` 3D-Modell des Erdgeschosses mit gerechnetem Licht (`haus.bin`) mit 1-m-Raster, Raummaßen und Rundgang · `lv/` Leistungsverzeichnis (`positionen.csv` für Excel)
 
 Alle Pläne und das 3D-Modell beruhen auf denselben Vektordaten des Architektenplans (1 m = 28,35 pt bei 1:100).
 Die Raumbilder sind mit Blender/Cycles gerechnete Visualisierungen, keine verbindlichen Planunterlagen.

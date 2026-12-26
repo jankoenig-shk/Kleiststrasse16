@@ -149,6 +149,7 @@ ul.plain{margin:0;padding-left:18px;display:grid;gap:4px;font-size:14px}
 .schau .hin button{width:44px;height:44px;border:0;border-radius:999px;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}
 .schau .hin.k span{display:none}
 .planbox svg text{pointer-events:none}
+.lage svg{max-width:760px;margin:0 auto}
 .schau .hin svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .wahl{display:flex;flex-direction:column;gap:16px}
 .schau{position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#cfd6d6;aspect-ratio:3/2;cursor:zoom-in}
